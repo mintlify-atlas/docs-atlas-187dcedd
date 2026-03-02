@@ -1,0 +1,101 @@
+{
+  "projectType": "frontend",
+  "projectName": "Gitlantis",
+  "projectDescription": "A VSCode extension that transforms your project into an explorable 3D ocean world",
+  "theme": "palm",
+  "primaryColor": "#3B82F6",
+  "lightColor": "#60A5FA",
+  "darkColor": "#2563EB",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/3d-exploration",
+              "features/navigation",
+              "features/minimap-compass",
+              "features/breadcrumbs",
+              "features/git-integration"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/settings-overview",
+              "configuration/general-settings",
+              "configuration/behavior-settings",
+              "configuration/keybindings"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/navigating-world",
+              "guides/customizing-boat",
+              "guides/managing-files",
+              "guides/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Development",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "development/overview",
+              "development/setup",
+              "development/architecture",
+              "development/contributing"
+            ]
+          },
+          {
+            "group": "Technical Reference",
+            "pages": [
+              "reference/commands",
+              "reference/hooks",
+              "reference/components",
+              "reference/3d-models"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Real-time 3D exploration with boat navigation",
+    "Folders as tall lighthouses and files as buoys",
+    "Interactive minimap with overhead view",
+    "Dynamic compass for navigation",
+    "Breadcrumb trails for file system navigation",
+    "Fully configurable settings (boat speed, colors, audio, etc.)",
+    "Git branch visualization and switching",
+    "Keyboard and joystick controls",
+    "Immersive audio (ocean waves and boat horn)",
+    "Collision detection and physics-based movement"
+  ],
+  "publicApiSurface": [
+    "gitlantis.start - Main command to launch the extension",
+    "useGameStore - Zustand store for game state management",
+    "useBoat - Custom hooks for boat behavior (navigation, keyboard, compass, colors, floating)",
+    "useNode - Hooks for node management (collision, movement, placement, shortcuts)",
+    "useGit - Git integration hooks (branch management)",
+    "useMinimap - Minimap rendering and interaction",
+    "Settings API - General, Behavior, Keybindings, About sections",
+    "3D Components - Boat, File, Folder, Ocean, Sky, Backdrop, Joystick",
+    "Directory Commands - read_directory, open_file, open_explorer, persist_settings, load_settings",
+    "Git Commands - list_branches, checkout_branch"
+  ]
+}

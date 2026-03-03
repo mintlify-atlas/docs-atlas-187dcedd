@@ -1,0 +1,120 @@
+---
+title: Commands Reference
+description: Extension commands and directory commands for Gitlantis
+---
+
+## Directory Commands
+
+Commands for interacting with the file system and VS Code extension API.
+
+<ResponseField name="DIRECTORY_COMMANDS" type="object">
+  Commands for directory operations
+  
+  <ParamField name="read_directory" type="string" default="read_directory">
+    Reads the directory structure from the workspace
+  </ParamField>
+  
+  <ParamField name="open_file" type="string" default="open_file">
+    Opens a file in VS Code editor
+  </ParamField>
+  
+  <ParamField name="open_explorer" type="string" default="open_explorer">
+    Opens the file explorer in VS Code
+  </ParamField>
+  
+  <ParamField name="persist_settings" type="string" default="persist_settings">
+    Saves user settings to VS Code storage
+  </ParamField>
+  
+  <ParamField name="load_settings" type="string" default="load_settings">
+    Loads user settings from VS Code storage
+  </ParamField>
+  
+  <ParamField name="settings_loaded" type="string" default="settings_loaded">
+    Confirms settings have been loaded successfully
+  </ParamField>
+</ResponseField>
+
+## Directory Responses
+
+<ResponseField name="DIRECTORY_RESPONSE" type="object">
+  Response types for directory operations
+  
+  <ParamField name="data" type="string" default="data">
+    Successful data response
+  </ParamField>
+  
+  <ParamField name="error" type="string" default="read_error">
+    Error response for failed operations
+  </ParamField>
+</ResponseField>
+
+## Directory Errors
+
+<ResponseField name="DIRECTORY_ERRORS" type="object">
+  Error types for directory operations
+  
+  <ParamField name="vscode_api_error" type="string" default="vscode-api-error">
+    VS Code API returned an error
+  </ParamField>
+  
+  <ParamField name="no_open_project" type="string" default="no-project-open">
+    No project is currently open in VS Code
+  </ParamField>
+  
+  <ParamField name="generic" type="string" default="generic">
+    Generic error occurred
+  </ParamField>
+</ResponseField>
+
+## Git Commands
+
+Commands for Git operations.
+
+<ResponseField name="GIT_COMMANDS" type="object">
+  Commands for Git operations
+  
+  <ParamField name="list_branches" type="string" default="list_branches">
+    Lists all Git branches in the repository
+  </ParamField>
+  
+  <ParamField name="checkout_branch" type="string" default="checkout_branch">
+    Switches to a different Git branch
+  </ParamField>
+</ResponseField>
+
+## Git Errors
+
+<ResponseField name="GIT_ERRORS" type="object">
+  Error types for Git operations
+  
+  <ParamField name="listing_error" type="string" default="listing_error">
+    Error listing Git branches
+  </ParamField>
+  
+  <ParamField name="checkout_error" type="string" default="checkout_error">
+    Error checking out a branch
+  </ParamField>
+  
+  <ParamField name="generic" type="string" default="generic">
+    Generic Git error occurred
+  </ParamField>
+</ResponseField>
+
+## Usage Example
+
+```typescript
+import { DIRECTORY_COMMANDS, GIT_COMMANDS } from '@/extension/config';
+
+// Request directory data
+vscodeApi.postMessage({
+  type: DIRECTORY_COMMANDS.read_directory
+});
+
+// List Git branches
+vscodeApi.postMessage({
+  type: GIT_COMMANDS.list_branches
+});
+```
+
+See: `src/extension/config/index.ts`

@@ -1,80 +1,154 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart
+description: Get started with Gitlantis in under 5 minutes
 ---
 
-## Get started in three steps
+This guide will help you launch Gitlantis and explore your first project in 3D.
 
-Get your documentation site running locally and make your first customization.
+## Prerequisites
 
-### Step 1: Set up your local environment
+Before you begin, make sure you have:
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+- VS Code version 1.80.0 or higher
+- Gitlantis extension installed ([installation guide](/installation))
+- A workspace or folder open in VS Code
+
+## Launch Gitlantis
+
+<Steps>
+  <Step title="Open the Command Palette">
+    Press the keyboard shortcut for your operating system:
+    - **macOS**: `Cmd + Shift + P`
+    - **Windows/Linux**: `Ctrl + Shift + P`
+  </Step>
+
+  <Step title="Search for Gitlantis">
+    Type `Gitlantis` in the command palette and select the **Gitlantis** command.
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    <Note>
+      The command is registered as `gitlantis.start` internally, but appears as "Gitlantis" in the command palette.
+    </Note>
+  </Step>
 
-### Step 2: Deploy your changes
+  <Step title="Explore your project">
+    The 3D ocean world will open in a new webview panel. You'll see:
+    - Your current directory rendered as a 3D ocean
+    - Folders appearing as tall **lighthouses**
+    - Files appearing as shorter **buoys**
+    - A boat you can control to navigate
+  </Step>
+</Steps>
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+## Navigate the World
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+Once Gitlantis is open, you can navigate using your keyboard:
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+<Tabs>
+  <Tab title="Keyboard Controls">
+    **Movement:**
+    - `W` or `↑` - Move forward
+    - `S` or `↓` - Move backward
+    - `A` or `←` - Turn left
+    - `D` or `→` - Turn right
 
-### Step 3: Go live
+    **Actions:**
+    - `Shift + Enter` - Open file/folder when near it
+    - `Escape` - Go back to parent directory
+    - `H` - Toggle horn sound
+    - `F` - Toggle minimap fullscreen mode
+  </Tab>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+  <Tab title="Navigation Aids">
+    **Minimap** - Shows an overhead view of your position and nearby files/folders
 
-## Next steps
+    **Compass** - Displays your current heading with cardinal directions
 
-Now that you have your docs running, explore these key features:
+    **Breadcrumbs** - Shows your current path in the file system at the top of the screen
+  </Tab>
+</Tabs>
+
+## Open Files and Folders
+
+To interact with files and folders:
+
+1. **Navigate your boat** close to a lighthouse (folder) or buoy (file)
+2. When you're close enough, you'll see a prompt: **"Press SHIFT+ENTER"**
+3. Press `Shift + Enter` to open the file in your editor or enter the folder
+
+<Tip>
+  The collision detection activates when you're within the configured collision radius (default: 100 units). You'll see visual feedback when you're close enough.
+</Tip>
+
+## Customize Your Experience
+
+Press `Cmd/Ctrl + Shift + P` and search for "Gitlantis Settings" or access settings from within the 3D world.
+
+### Quick Settings
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Display Options" icon="eye">
+    Toggle minimap, compass, and breadcrumbs visibility
+  </Card>
+  
+  <Card title="Boat Customization" icon="ship">
+    Change boat colors and adjust movement speed
+  </Card>
+  
+  <Card title="Physics Tweaks" icon="gauge">
+    Adjust acceleration, turning, and floating behavior
+  </Card>
+  
+  <Card title="Audio Controls" icon="volume">
+    Control ocean wave and boat horn volume
+  </Card>
 </CardGroup>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+For detailed configuration options, see the [Configuration Guide](/configuration/settings-overview).
+
+## Automatic Restoration
+
+Gitlantis automatically saves your session state:
+
+- When you close VS Code with Gitlantis open, it will **automatically relaunch** on startup
+- Your last visited directory and settings are preserved
+- The restoration happens after VS Code finishes starting up (configurable delay: 500ms)
+
+<Warning>
+  If you change workspace folders while Gitlantis is active, the extension will automatically restart with a 300ms delay to load the new workspace.
+</Warning>
+
+## Troubleshooting
+
+<Accordion title="Gitlantis doesn't launch">
+  Make sure you have a workspace or folder open in VS Code. Gitlantis requires an active workspace to display the file system.
+</Accordion>
+
+<Accordion title="Controls aren't responding">
+  Click inside the Gitlantis webview panel to ensure it has focus. Keyboard controls only work when the panel is active.
+</Accordion>
+
+<Accordion title="Performance issues">
+  Try adjusting the number of visible nodes in settings or reducing the minimap size. Large directories with many files may impact performance.
+</Accordion>
+
+For more troubleshooting help, see the [Troubleshooting Guide](/guides/troubleshooting).
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Core Features" icon="compass" href="/features/3d-exploration">
+    Learn about 3D exploration, navigation, and visualization
+  </Card>
+  
+  <Card title="Navigation Guide" icon="ship" href="/guides/navigating-world">
+    Master boat controls and navigation techniques
+  </Card>
+  
+  <Card title="Customization" icon="palette" href="/guides/customizing-boat">
+    Personalize your boat and adjust physics settings
+  </Card>
+  
+  <Card title="Configuration" icon="sliders" href="/configuration/settings-overview">
+    Explore all available settings and options
+  </Card>
+</CardGroup>

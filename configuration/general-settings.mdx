@@ -1,0 +1,131 @@
+---
+title: General Settings
+description: Customize display, boat appearance, audio, and navigation guides
+---
+
+General settings control the visual appearance, audio experience, and what information is displayed during navigation.
+
+## Display
+
+Configure which UI elements are visible while navigating.
+
+### Guides
+
+<ParamField path="nodesToShow" type="string" default="Folders and files">
+  Control what file types you can interact with during exploration.
+  
+  **Options:**
+  - `Folders and files` - Navigate and interact with both folders and files
+  - `Folders only` - Only interact with directories
+  - `Files only` - Only interact with individual files
+</ParamField>
+
+<Tip>
+If you're exploring a large codebase and only want to navigate the directory structure, set this to "Folders only" for a cleaner experience.
+</Tip>
+
+### Navigation Aids
+
+<ParamField path="minimap" type="string" default="Show">
+  Toggle the overhead minimap view.
+  
+  **Options:**
+  - `Show` - Display the minimap
+  - `Hide` - Hide the minimap
+</ParamField>
+
+<ParamField path="compass" type="string" default="Show">
+  Toggle compass visibility for orientation.
+  
+  **Options:**
+  - `Show` - Display the compass
+  - `Hide` - Hide the compass
+</ParamField>
+
+<ParamField path="breadcrumbs" type="string" default="Show">
+  Toggle the breadcrumb navigation trail showing your current path.
+  
+  **Options:**
+  - `Show` - Display breadcrumbs
+  - `Hide` - Hide breadcrumbs
+</ParamField>
+
+<Note>
+Press `F` to toggle the minimap between normal and fullscreen modes while navigating.
+</Note>
+
+## Boat Colors
+
+Customize every part of your boat's appearance with hex color values.
+
+<ParamField path="boatColors.walls" type="string" default="#222222">
+  Color of the boat's walls.
+</ParamField>
+
+<ParamField path="boatColors.roof" type="string" default="#c99732">
+  Color of the flat roof sections on top of the boat.
+</ParamField>
+
+<ParamField path="boatColors.body" type="string" default="#ffffff">
+  Color of the boat's middle body section.
+</ParamField>
+
+<ParamField path="boatColors.hull" type="string" default="#ffffff">
+  Color of the column tops on the hull.
+</ParamField>
+
+<ParamField path="boatColors.rails" type="string" default="#000000">
+  Color of the side rails along the boat.
+</ParamField>
+
+<ParamField path="boatColors.floaters" type="string" default="#eeeeee">
+  Color of the flotation devices on the sides.
+</ParamField>
+
+<Tip>
+Use your favorite color scheme from your code editor to create a cohesive visual experience.
+</Tip>
+
+## Audio
+
+Control the volume of ambient sounds and effects.
+
+<ParamField path="volume" type="number" default={0.5}>
+  Master volume level for all game audio, including wave sounds.
+  
+  **Range:** `0.01` to `1.0`
+  - `0.01` - Quietest setting
+  - `1.0` - Maximum volume
+</ParamField>
+
+<Note>
+The volume setting affects all audio including ambient wave sounds and the boat horn.
+</Note>
+
+## Configuration File Reference
+
+All general settings are stored in the settings object:
+
+```typescript
+// src/extension/store/index.ts
+export const DEFAULT_SETTINGS = {
+  // Display
+  minimap: "Show",
+  breadcrumbs: "Show",
+  compass: "Show",
+  nodesToShow: "Folders and files",
+  
+  // Audio
+  volume: 0.5,
+  
+  // Boat colors
+  boatColors: {
+    walls: "#222222",
+    roof: "#c99732",
+    hull: "#ffffff",
+    rails: "#000000",
+    body: "#ffffff",
+    floaters: "#eeeeee",
+  },
+};
+```

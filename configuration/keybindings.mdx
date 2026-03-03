@@ -1,0 +1,171 @@
+---
+title: Keybindings
+description: Navigation controls and keyboard shortcuts for Gitlantis
+---
+
+Gitlantis provides intuitive keyboard controls for navigating your codebase. All controls are designed to be familiar to developers and gamers alike.
+
+## Navigation Controls
+
+Control your boat's movement using either WASD or arrow keys.
+
+### WASD Keys
+
+<ParamField path="W" type="key">
+  **Move Forward** - Accelerate the boat forward
+  
+  Press and hold to continue moving forward. Release to begin decelerating.
+</ParamField>
+
+<ParamField path="S" type="key">
+  **Move Backward** - Reverse the boat
+  
+  Press and hold to move in reverse. Release to begin decelerating.
+</ParamField>
+
+<ParamField path="A" type="key">
+  **Turn Left** - Rotate the boat counterclockwise
+  
+  The boat turns while this key is held down.
+</ParamField>
+
+<ParamField path="D" type="key">
+  **Turn Right** - Rotate the boat clockwise
+  
+  The boat turns while this key is held down.
+</ParamField>
+
+### Arrow Keys
+
+Alternative controls using arrow keys:
+
+<ParamField path="↑ (Up Arrow)" type="key">
+  **Move Forward** - Same as W key
+</ParamField>
+
+<ParamField path="↓ (Down Arrow)" type="key">
+  **Move Backward** - Same as S key
+</ParamField>
+
+<ParamField path="← (Left Arrow)" type="key">
+  **Turn Left** - Same as A key
+</ParamField>
+
+<ParamField path="→ (Right Arrow)" type="key">
+  **Turn Right** - Same as D key
+</ParamField>
+
+<Tip>
+You can use WASD and arrow keys interchangeably. Choose whichever feels more comfortable for your workflow.
+</Tip>
+
+## Special Keys
+
+Additional keyboard shortcuts for interacting with files and the environment.
+
+### File Interaction
+
+<ParamField path="Shift + Enter" type="key combination">
+  **Open Files and Folders**
+  
+  When near a file or folder node, press this combination to:
+  - Open files in your editor
+  - Navigate into folders
+</ParamField>
+
+<ParamField path="Escape" type="key">
+  **Go Back One Directory**
+  
+  Navigate up one level in the directory hierarchy. Useful for quickly moving back to parent folders.
+</ParamField>
+
+### Audio and Display
+
+<ParamField path="H" type="key">
+  **Sound the Ship's Horn**
+  
+  Press to play the boat horn sound. Hold to continue the horn. Release to stop.
+  
+  The horn will only play if it's not already playing.
+</ParamField>
+
+<ParamField path="F" type="key">
+  **Toggle Minimap Fullscreen**
+  
+  Switch the minimap between normal and fullscreen modes for better overview of large directory structures.
+</ParamField>
+
+<Note>
+The minimap must be enabled in settings (set to "Show") for the fullscreen toggle to work.
+</Note>
+
+## Control Implementation
+
+The keyboard controls are implemented in the boat's keyboard handler:
+
+```typescript
+// src/browser/hooks/useBoat/keyboard/index.ts
+
+// Forward movement: W or Up Arrow
+case "w":
+case "arrowup":
+  directionInputRef.current.forward = true;
+  break;
+
+// Backward movement: S or Down Arrow  
+case "s":
+case "arrowdown":
+  directionInputRef.current.backward = true;
+  break;
+
+// Left turn: A or Left Arrow
+case "a":
+case "arrowleft":
+  directionInputRef.current.left = true;
+  break;
+
+// Right turn: D or Right Arrow
+case "d":
+case "arrowright":
+  directionInputRef.current.right = true;
+  break;
+
+// Horn: H
+case "h":
+  gameAudio.horn.current?.play();
+  break;
+
+// Toggle fullscreen: F
+case "f":
+  setMinimapFullscreen((prev) => !prev);
+  break;
+```
+
+## Tips for Effective Navigation
+
+<CardGroup cols={2}>
+  <Card title="Diagonal Movement" icon="arrows-up-down-left-right">
+    Hold W+A or W+D to move diagonally, combining forward movement with turning for efficient navigation.
+  </Card>
+  
+  <Card title="Precision Stopping" icon="hand">
+    Tap movement keys briefly instead of holding for small, precise adjustments to your position.
+  </Card>
+  
+  <Card title="Quick Turns" icon="rotate">
+    While stationary, use A or D alone to rotate in place without moving forward.
+  </Card>
+  
+  <Card title="Horn Testing" icon="volume">
+    Press H to test your volume settings - the horn is a good indicator of audio levels.
+  </Card>
+</CardGroup>
+
+## Customization
+
+<Warning>
+Keybindings are currently hardcoded and cannot be customized. All controls use the default mappings described above.
+</Warning>
+
+If you need different keybindings, you would need to modify the source code at:
+- `/src/browser/hooks/useBoat/keyboard/index.ts`

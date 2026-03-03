@@ -1,0 +1,363 @@
+---
+title: React Hooks Reference
+description: Custom React hooks for game state, boat controls, and 3D world interactions
+---
+
+## Game Hooks
+
+### useGameContext
+
+Accesses the global game context.
+
+```typescript
+const useGameContext = (): GameContextType
+```
+
+<ResponseField name="return" type="GameContextType">
+  Returns the game context object with boat refs, settings, and world state
+</ResponseField>
+
+**Source**: `src/browser/hooks/useGame/context/index.ts:4`
+
+### useGameStore
+
+Zustand store for managing game settings and state.
+
+```typescript
+const useGameStore = (): TGameStore
+```
+
+<ResponseField name="return" type="TGameStore">
+  <ParamField name="settings" type="TDefaultSettings">
+    Current game settings (boat speed, collision radius, etc.)
+  </ParamField>
+  
+  <ParamField name="extension" type="object">
+    Extension connection state
+  </ParamField>
+  
+  <ParamField name="initializeStore" type="function">
+    Initializes store with persisted settings
+  </ParamField>
+  
+  <ParamField name="persistState" type="function">
+    Saves current settings to VS Code or localStorage
+  </ParamField>
+  
+  <ParamField name="restoreDefaults" type="function">
+    Resets all settings to default values
+  </ParamField>
+  
+  <ParamField name="setMinimap" type="function">
+    Updates minimap visibility setting
+  </ParamField>
+  
+  <ParamField name="setBoatSpeed" type="function">
+    Updates boat maximum speed
+  </ParamField>
+  
+  <ParamField name="setCollisionRadius" type="function">
+    Updates collision detection radius
+  </ParamField>
+</ResponseField>
+
+**Source**: `src/browser/hooks/useGame/store/index.ts:5`
+
+## Boat Hooks
+
+### useNavigation
+
+Handles boat movement, rotation, and physics.
+
+```typescript
+const useNavigation = ({
+  boatRef: TBoatRef,
+  floatingRef: TBoatRef
+}): { floatingRef: TBoatRef }
+```
+
+<ParamField name="boatRef" type="TBoatRef" required>
+  Reference to the boat's main group
+</ParamField>
+
+<ParamField name="floatingRef" type="TBoatRef" required>
+  Reference to the boat's floating/bobbing group
+</ParamField>
+
+<ResponseField name="return" type="object">
+  <ParamField name="floatingRef" type="TBoatRef">
+    The floating reference for boat animations
+  </ParamField>
+</ResponseField>
+
+**Features**:
+- Forward/backward movement with acceleration/deceleration
+- Left/right turning with angular velocity
+- Rocking and bobbing animations based on movement
+- Frame-independent physics using delta time
+
+**Source**: `src/browser/hooks/useBoat/navigation/index.tsx:13`
+
+### useKeyboard
+
+Captures keyboard input for boat controls.
+
+```typescript
+const useKeyboard = (): DirectionInput
+```
+
+<ResponseField name="return" type="DirectionInput">
+  Object with boolean flags for forward, backward, left, right keys
+</ResponseField>
+
+**Keyboard Mappings**:
+- `W` / `↑` - Forward
+- `S` / `↓` - Backward
+- `A` / `←` - Turn left
+- `D` / `→` - Turn right
+- `H` - Horn sound
+- `F` - Toggle minimap fullscreen
+
+**Source**: `src/browser/hooks/useBoat/keyboard/index.ts:4`
+
+## Node Hooks
+
+### useNodeMovement
+
+Animates floating and rotation of file/folder nodes.
+
+```typescript
+const useNodeMovement = ({
+  nodes: TNodeInstances,
+  boatRef: TBoatRef,
+  nodeRef: TNodeRef,
+  isMinimapFullScreen: boolean
+}): void
+```
+
+<ParamField name="nodes" type="TNodeInstances" required>
+  Array of node instance data
+</ParamField>
+
+<ParamField name="boatRef" type="TBoatRef" required>
+  Reference to the boat
+</ParamField>
+
+<ParamField name="nodeRef" type="TNodeRef" required>
+  Reference array for all node meshes
+</ParamField>
+
+<ParamField name="isMinimapFullScreen" type="boolean" required>
+  Whether minimap is in fullscreen mode
+</ParamField>
+
+**Features**:
+- Floating animation with sine wave motion
+- Nodes rotate to face the boat
+- Fixed orientation in minimap fullscreen mode
+
+**Source**: `src/browser/hooks/useNode/movement/index.ts:4`
+
+### useNodeCollision
+
+Detects collisions between boat and nodes with avoidance.
+
+```typescript
+const useNodeCollision = ({
+  nodes: TNodeInstances,
+  boatRef: TBoatRef,
+  nodeRef: TNodeRef
+}): {
+  trackedCollisions: boolean[],
+  throttledOpenNode: () => void
+}
+```
+
+<ParamField name="nodes" type="TNodeInstances" required>
+  Array of node instance data
+</ParamField>
+
+<ParamField name="boatRef" type="TBoatRef" required>
+  Reference to the boat
+</ParamField>
+
+<ParamField name="nodeRef" type="TNodeRef" required>
+  Reference array for all node meshes
+</ParamField>
+
+<ResponseField name="return" type="object">
+  <ParamField name="trackedCollisions" type="boolean[]">
+    Array of collision states for each node
+  </ParamField>
+  
+  <ParamField name="throttledOpenNode" type="function">
+    Opens the currently colliding node (throttled)
+  </ParamField>
+</ResponseField>
+
+**Features**:
+- Collision detection using configurable radius
+- Push-back avoidance force
+- State tracking for UI feedback
+
+**Source**: `src/browser/hooks/useNode/collision/index.ts:7`
+
+## Git Hooks
+
+### useGit
+
+Provides Git operations and branch data.
+
+```typescript
+const useGit = (): { branches: TBranchesResponse }
+```
+
+<ResponseField name="return" type="object">
+  <ParamField name="branches" type="TBranchesResponse">
+    Object containing `all` (string[]) and `current` (string | null)
+  </ParamField>
+</ResponseField>
+
+**Source**: `src/browser/hooks/useGit/index.ts:3`
+
+### useBranches
+
+Manages Git branch listing and checkout.
+
+```typescript
+const useBranches = (): TBranchesResponse
+```
+
+<ResponseField name="return" type="TBranchesResponse">
+  <ParamField name="all" type="string[]">
+    List of all branches
+  </ParamField>
+  
+  <ParamField name="current" type="string | null">
+    Currently checked out branch name
+  </ParamField>
+</ResponseField>
+
+**Source**: `src/browser/hooks/useGit/useBranch/index.ts:11`
+
+## Minimap Hooks
+
+### useMinimapCamera
+
+Manages the overhead camera for the minimap view.
+
+```typescript
+const useMinimapCamera = (): {
+  gl: WebGLRenderer,
+  scene: Scene,
+  virtualCam: RefObject<OrthographicCamera>,
+  minimapPosition: { x: number, y: number },
+  minimapSize: { width: number, height: number }
+}
+```
+
+<ResponseField name="return" type="object">
+  <ParamField name="gl" type="WebGLRenderer">
+    Three.js WebGL renderer
+  </ParamField>
+  
+  <ParamField name="scene" type="Scene">
+    Three.js scene
+  </ParamField>
+  
+  <ParamField name="virtualCam" type="RefObject<OrthographicCamera>">
+    Orthographic camera for top-down view
+  </ParamField>
+  
+  <ParamField name="minimapPosition" type="object">
+    Screen position of minimap
+  </ParamField>
+  
+  <ParamField name="minimapSize" type="object">
+    Dimensions of minimap
+  </ParamField>
+</ResponseField>
+
+**Source**: `src/browser/hooks/useMinimap/index.ts:12`
+
+### useMinimapClickHandler
+
+Handles click interactions on the minimap.
+
+```typescript
+const useMinimapClickHandler = ({
+  minimapPosition: { x: number, y: number },
+  minimapSize: { width: number, height: number },
+  virtualCam: RefObject<OrthographicCamera | null>,
+  scene: Scene,
+  gl: WebGLRenderer
+}): void
+```
+
+**Features**:
+- Raycasting from minimap clicks to 3D objects
+- Triggers `openOnClick` on intersected objects
+
+**Source**: `src/browser/hooks/useMinimap/index.ts:67`
+
+## Ocean Hooks
+
+### useOceanRegen
+
+Generates infinite ocean tiles around the boat.
+
+```typescript
+const useOceanRegen = (
+  TILE_SIZE: number = 10000,
+  TILES_RADIUS: number = 2
+): {
+  tiles: Array<{ key: string, position: [number, number, number] }>,
+  sceneConfig: object,
+  planeGeometry: PlaneGeometry,
+  oceanRef: TOceanRef
+}
+```
+
+<ParamField name="TILE_SIZE" type="number" default="10000">
+  Size of each ocean tile
+</ParamField>
+
+<ParamField name="TILES_RADIUS" type="number" default="2">
+  Radius of tiles to render around boat
+</ParamField>
+
+<ResponseField name="return" type="object">
+  <ParamField name="tiles" type="array">
+    Array of ocean tile objects with keys and positions
+  </ParamField>
+  
+  <ParamField name="sceneConfig" type="object">
+    Water material configuration (normals, colors, sun direction)
+  </ParamField>
+  
+  <ParamField name="planeGeometry" type="PlaneGeometry">
+    Shared geometry for all ocean tiles
+  </ParamField>
+  
+  <ParamField name="oceanRef" type="TOceanRef">
+    Reference to ocean mesh instances
+  </ParamField>
+</ResponseField>
+
+**Source**: `src/browser/hooks/useOcean/regen/index.ts:11`
+
+## Extension Hooks
+
+### useExtensionContext
+
+Accesses VS Code extension context and messaging API.
+
+```typescript
+const useExtensionContext = (): ExtensionContextType
+```
+
+<ResponseField name="return" type="ExtensionContextType">
+  Returns extension context with vscodeApi and currentPath
+</ResponseField>
+
+**Source**: `src/browser/hooks/useExtension/context/index.ts:4`
